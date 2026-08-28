@@ -10,7 +10,7 @@ parameters:
     paths:
         - .
     excludePaths:
-        - vendor
+        - vendor (?)
     ignoreErrors:
         -
             message: '#(Parameter \$\w+ of method|Property) .*(ScanHttpFactory|ScannerFactory|InterfaceFactory).*#'
