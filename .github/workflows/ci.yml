@@ -66,7 +66,7 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
-          extensions: intl, mbstring
+          extensions: intl, mbstring, bcmath, gd, xsl, ftp, soap, sodium, zip, pdo_mysql
           tools: composer:v2
 
       - name: Cache Composer downloads
@@ -81,10 +81,10 @@ jobs:
           composer config repositories.mageos composer https://mirror.mage-os.org/
           composer config allow-plugins.magento/* true
           composer config minimum-stability stable
-          composer require --no-interaction --quiet \
+          composer require --no-interaction --no-progress \
             magento/framework magento/module-store magento/module-backend \
             magento/module-catalog magento/module-config magento/module-cron
-          composer require --dev --no-interaction --quiet phpunit/phpunit:^10.0 phpstan/phpstan:^1.10
+          composer require --dev --no-interaction --no-progress phpunit/phpunit:^10.0 phpstan/phpstan:^1.10
           composer config autoload.psr-4."ExpandingWeb\\AgentReadiness\\" module/
           composer dump-autoload
 
