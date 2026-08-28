@@ -47,34 +47,15 @@ jobs:
             exit 1
           fi
 
-  keys:
-    name: Magento repo keys present?
-    runs-on: ubuntu-latest
-    outputs:
-      available: ${{ steps.probe.outputs.available }}
-    steps:
-      - id: probe
-        env:
-          MAGENTO_PUBLIC_KEY: ${{ secrets.MAGENTO_PUBLIC_KEY }}
-        run: |
-          if [ -n "$MAGENTO_PUBLIC_KEY" ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Magento keys missing::phpstan and phpunit are skipped. Add MAGENTO_PUBLIC_KEY and MAGENTO_PRIVATE_KEY (repo.magento.com) to run them against the real framework."
-          fi
-
   # phpunit and phpstan both need Magento classes on the autoloader: the
   # HitLogger tests extend Magento\Framework\DB\Select and mock framework
   # interfaces, and phpstan resolves the framework types. Installing the real
   # packages is the honest way to run them; stubbing the interfaces would let a
-  # signature change pass here and fail in a merchant's store. Forks without
-  # repo.magento.com keys still get the phpcs job above; run the tests locally
-  # against any Magento checkout (see CONTRIBUTING.md).
+  # signature change pass here and fail in a merchant's store. The packages
+  # come from the public Mage-OS mirror, so this runs on every fork without
+  # any repo.magento.com credentials.
   magento-gates:
     name: phpstan L1 + phpunit
-    needs: keys
-    if: needs.keys.outputs.available == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -94,14 +75,10 @@ jobs:
           path: ~/.composer/cache
           key: composer-magento-${{ hashFiles('module/composer.json') }}
 
-      - name: Install Magento framework + phpstan + phpunit
-        env:
-          MAGENTO_PUBLIC_KEY: ${{ secrets.MAGENTO_PUBLIC_KEY }}
-          MAGENTO_PRIVATE_KEY: ${{ secrets.MAGENTO_PRIVATE_KEY }}
+      - name: Install Magento framework + phpstan + phpunit (Mage-OS mirror, no keys)
         run: |
           composer init --no-interaction --name=expandingweb/ci-gates --quiet
-          composer config repositories.magento composer https://repo.magento.com/
-          composer config http-basic.repo.magento.com "$MAGENTO_PUBLIC_KEY" "$MAGENTO_PRIVATE_KEY"
+          composer config repositories.mageos composer https://mirror.mage-os.org/
           composer config allow-plugins.magento/* true
           composer config minimum-stability stable
           composer require --no-interaction --quiet \
