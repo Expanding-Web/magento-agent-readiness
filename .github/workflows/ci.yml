@@ -84,7 +84,7 @@ jobs:
           composer require --no-interaction --no-progress \
             magento/framework magento/module-store magento/module-backend \
             magento/module-catalog magento/module-config magento/module-cron
-          composer require --dev --no-interaction --no-progress phpunit/phpunit:^10.0 phpstan/phpstan:^1.10
+          composer require --dev --no-interaction --no-progress phpunit/phpunit:^10.0 phpstan/phpstan:^2.0
           composer config autoload.psr-4."ExpandingWeb\\AgentReadiness\\" module/
           composer dump-autoload
 
