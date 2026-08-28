@@ -1,0 +1,92 @@
+/.well-known/ucp profile conforming to UCP,/.well-known/ucp profile conforming to UCP
+/llms.txt present,/llms.txt present
+Advertised MCP endpoint reachable,Advertised MCP endpoint reachable
+Agent Readiness — %1,Agent Readiness — %1
+Agent tool endpoint not assessed,Agent tool endpoint not assessed
+Agent tool endpoint responds,Agent tool endpoint responds
+Agent tool endpoint unreachable,Agent tool endpoint unreachable
+Agents are hitting walls — the failing checks below cost visibility now.,Agents are hitting walls — the failing checks below cost visibility now.
+AI Agent Readiness,AI Agent Readiness
+AI Agent Readiness Configuration,AI Agent Readiness Configuration
+AI Agent Readiness Dashboard,AI Agent Readiness Dashboard
+AI Agent Traffic,AI Agent Traffic
+AI agent user-agents served at the edge,AI agent user-agents served at the edge
+AI guide is missing,AI guide is missing
+AI guide is published,AI guide is published
+AI guide not assessed,AI guide not assessed
+"An estimate, and a floor: requests are attributed by declared user-agent, so agents presenting a browser user-agent are not counted, and pages served entirely from Varnish or the full-page cache never reach the counter.","An estimate, and a floor: requests are attributed by declared user-agent, so agents presenting a browser user-agent are not counted, and pages served entirely from Varnish or the full-page cache never reach the counter."
+"Attributes storefront requests to known AI agent user-agents (GPTBot, ClaudeBot, PerplexityBot, …). Counts are stored as daily aggregates in your own database; nothing leaves the store.","Attributes storefront requests to known AI agent user-agents (GPTBot, ClaudeBot, PerplexityBot, …). Counts are stored as daily aggregates in your own database; nothing leaves the store."
+Check,Check
+checks,checks
+Count AI Agent Requests,Count AI Agent Requests
+Counters will populate here after known AI agents visit the storefront.,Counters will populate here after known AI agents visit the storefront.
+Crawl limits not assessed,Crawl limits not assessed
+Crawl limits on search and faceted URLs,Crawl limits on search and faceted URLs
+Crawl space is bounded,Crawl space is bounded
+Crawl space is unbounded,Crawl space is unbounded
+Crawler policy not assessed,Crawler policy not assessed
+Crawlers are blocked,Crawlers are blocked
+Crawlers can enter,Crawlers can enter
+Critical,Critical
+Daily agent-traffic aggregates older than this are pruned by cron.,Daily agent-traffic aggregates older than this are pruned by cron.
+Daily Scan via Cron,Daily Scan via Cron
+Disable only for staging environments with self-signed certificates.,Disable only for staging environments with self-signed certificates.
+Edge behaviour not assessed,Edge behaviour not assessed
+Edge serves AI agents,Edge serves AI agents
+Edge turns AI agents away,Edge turns AI agents away
+Enable it in Stores → Configuration → ExpandingWeb → AI Agent Readiness to count requests from known AI agents.,Enable it in Stores → Configuration → ExpandingWeb → AI Agent Readiness to count requests from known AI agents.
+Everything passes — this store is agent-ready today.,Everything passes — this store is agent-ready today.
+ExpandingWeb,ExpandingWeb
+Fail,Fail
+Fix the highest-severity failures first — each one maps to a concrete agent behaviour on this store.,Fix the highest-severity failures first — each one maps to a concrete agent behaviour on this store.
+Info,Info
+Keeping it green is the ongoing job: every theme or extension deploy can silently break markup. The daily re-scan flags regressions the moment they appear.,Keeping it green is the ongoing job: every theme or extension deploy can silently break markup. The daily re-scan flags regressions the moment they appear.
+last 30 days vs previous 30 · 7d %1 · 90d %2,last 30 days vs previous 30 · 7d %1 · 90d %2
+Last scan (%1) could not complete: %2,Last scan (%1) could not complete: %2
+last scanned %1,last scanned %1
+Looks good,Looks good
+"Merchant feeds, schema repair, agent endpoints and AI share-of-voice analytics are in the Agentic Commerce Suite —","Merchant feeds, schema repair, agent endpoints and AI share-of-voice analytics are in the Agentic Commerce Suite —"
+N/A,N/A
+Nearly there — a few checks still hide this store from agents.,Nearly there — a few checks still hide this store from agents.
+Needs attention,Needs attention
+new,new
+No agent traffic recorded yet,No agent traffic recorded yet
+No readiness scan yet,No readiness scan yet
+Not applicable,Not applicable
+Not assessed yet,Not assessed yet
+"Off by default. When on, a daily cron fetches the current list of AI agent user-agent tokens from expandingweb.com with a plain GET (no store data is sent). When off, detection uses the list compiled into the module.","Off by default. When on, a daily cron fetches the current list of AI agent user-agent tokens from expandingweb.com with a plain GET (no store data is sent). When off, detection uses the list compiled into the module."
+Pass,Pass
+Product data is incomplete,Product data is incomplete
+Product data is readable,Product data is readable
+Product data not assessed,Product data not assessed
+Product schema is broken,Product schema is broken
+Product schema is readable,Product schema is readable
+Product schema not assessed,Product schema not assessed
+Product structured data completeness (25+ agent attributes),Product structured data completeness (25+ agent attributes)
+"Product, Offer, AggregateRating JSON-LD on a product page","Product, Offer, AggregateRating JSON-LD on a product page"
+Profile is valid,Profile is valid
+Profile missing or invalid,Profile missing or invalid
+Profile not assessed,Profile not assessed
+Readiness Dashboard,Readiness Dashboard
+Readiness Scanner,Readiness Scanner
+Readiness score %1%: %2 of %3 checks pass,Readiness score %1%: %2 of %3 checks pass
+Refresh Agent List Daily,Refresh Agent List Daily
+Retention (days),Retention (days)
+Review recommended,Review recommended
+robots.txt policy for AI shopping crawlers,robots.txt policy for AI shopping crawlers
+Run Readiness Scan,Run Readiness Scan
+Run scan now,Run scan now
+Running…,Running…
+Runs the eight readiness checks against the default store view's base URL once a day (cron job expw_readiness_scan).,Runs the eight readiness checks against the default store view's base URL once a day (cron job expw_readiness_scan).
+Scan complete: %1 of %2 checks passed.,Scan complete: %1 of %2 checks passed.
+Scan could not run: %1,Scan could not run: %1
+Scan failed: %1,Scan failed: %1
+Status,Status
+Technical details,Technical details
+"The daily scan runs via cron, or you can run the first scan now to populate readiness results.","The daily scan runs via cron, or you can run the first scan now to populate readiness results."
+"The same eight checks as the public scanner on expandingweb.com, run by your own server against your own base URL. A scan takes up to 60 seconds.","The same eight checks as the public scanner on expandingweb.com, run by your own server against your own base URL. A scan takes up to 60 seconds."
+Traffic counting is disabled,Traffic counting is disabled
+Unnamed check,Unnamed check
+Verdict,Verdict
+Verify TLS Certificate,Verify TLS Certificate
+Warning,Warning
