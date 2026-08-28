@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="expw_readiness_scan" resource="default" engine="innodb"
+           comment="AI Agent Readiness scan history">
+        <column xsi:type="int" name="scan_id" unsigned="true" nullable="false" identity="true" comment="Scan ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Scanned At"/>
+        <column xsi:type="smallint" name="passed" unsigned="true" nullable="false" default="0" comment="Checks Passed"/>
+        <column xsi:type="smallint" name="applicable" unsigned="true" nullable="false" default="0"
+                comment="Checks Applicable"/>
+        <column xsi:type="text" name="results" nullable="true" comment="Check Results (JSON)"/>
+        <column xsi:type="varchar" name="error" length="1024" nullable="true" comment="Scan-level Error"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="scan_id"/>
+        </constraint>
+        <index referenceId="EXPW_READINESS_SCAN_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="expw_readiness_daily" resource="default" engine="innodb"
+           comment="AI Agent Readiness daily agent-traffic aggregates">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="date" name="day" nullable="false" comment="Day"/>
+        <column xsi:type="varchar" name="agent" length="64" nullable="false" comment="Agent Name"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0"
+                comment="Store View ID (0 = no resolvable store)"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="0" comment="Request Count"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="EXPW_READINESS_DAILY_DAY_AGENT_STORE">
+            <column name="day"/>
+            <column name="agent"/>
+            <column name="store_id"/>
+        </constraint>
+    </table>
+</schema>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <expw_readiness>
+            <general>
+                <tracking_enabled>1</tracking_enabled>
+                <retention_days>400</retention_days>
+                <agent_list_refresh>0</agent_list_refresh>
+            </general>
+            <scanner>
+                <cron_enabled>1</cron_enabled>
+                <verify_ssl>1</verify_ssl>
+            </scanner>
+        </expw_readiness>
+    </default>
+</config>

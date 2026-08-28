@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="expandingweb" translate="label" sortOrder="450">
+            <label>ExpandingWeb</label>
+        </tab>
+        <section id="expw_readiness" translate="label" type="text" sortOrder="20"
+                 showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>AI Agent Readiness</label>
+            <tab>expandingweb</tab>
+            <resource>ExpandingWeb_AgentReadiness::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>AI Agent Traffic</label>
+                <field id="tracking_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Count AI Agent Requests</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Attributes storefront requests to known AI agent user-agents (GPTBot, ClaudeBot, PerplexityBot, …). Counts are stored as daily aggregates in your own database; nothing leaves the store.</comment>
+                </field>
+                <field id="retention_days" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Retention (days)</label>
+                    <validate>validate-digits</validate>
+                    <comment>Daily agent-traffic aggregates older than this are pruned by cron.</comment>
+                    <depends><field id="tracking_enabled">1</field></depends>
+                </field>
+                <field id="agent_list_refresh" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Refresh Agent List Daily</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Off by default. When on, a daily cron fetches the current list of AI agent user-agent tokens from expandingweb.com with a plain GET (no store data is sent). When off, detection uses the list compiled into the module.</comment>
+                    <depends><field id="tracking_enabled">1</field></depends>
+                </field>
+            </group>
+            <group id="scanner" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Readiness Scanner</label>
+                <field id="cron_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Daily Scan via Cron</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Runs the eight readiness checks against the default store view's base URL once a day (cron job expw_readiness_scan).</comment>
+                </field>
+                <field id="verify_ssl" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Verify TLS Certificate</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Disable only for staging environments with self-signed certificates.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

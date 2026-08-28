@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="ExpandingWeb_AgentReadiness::readiness"
+             title="AI Agent Readiness"
+             translate="title"
+             module="ExpandingWeb_AgentReadiness"
+             parent="Magento_Backend::marketing"
+             sortOrder="210"
+             resource="ExpandingWeb_AgentReadiness::readiness"/>
+        <!-- Menu id deliberately avoids the "dashboard" suffix: Magento derives
+             the li class from it, and .item-dashboard collides with the core
+             admin Dashboard's icon rule (renders a missing-glyph box). -->
+        <add id="ExpandingWeb_AgentReadiness::readiness_overview"
+             title="Readiness Dashboard"
+             translate="title"
+             module="ExpandingWeb_AgentReadiness"
+             parent="ExpandingWeb_AgentReadiness::readiness"
+             sortOrder="10"
+             action="expw_readiness/dashboard/index"
+             resource="ExpandingWeb_AgentReadiness::dashboard"/>
+    </menu>
+</config>

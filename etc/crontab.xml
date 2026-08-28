@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="expw_readiness_scan" instance="ExpandingWeb\AgentReadiness\Cron\RunScan" method="execute">
+            <schedule>15 3 * * *</schedule>
+        </job>
+        <job name="expw_readiness_ua_refresh" instance="ExpandingWeb\AgentReadiness\Cron\RefreshAgentList"
+             method="execute">
+            <schedule>25 3 * * *</schedule>
+        </job>
+        <job name="expw_readiness_prune" instance="ExpandingWeb\AgentReadiness\Cron\Prune" method="execute">
+            <schedule>45 3 * * *</schedule>
+        </job>
+    </group>
+</config>

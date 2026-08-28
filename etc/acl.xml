@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="ExpandingWeb_AgentReadiness::readiness" title="AI Agent Readiness" sortOrder="210">
+                    <resource id="ExpandingWeb_AgentReadiness::dashboard" title="AI Agent Readiness Dashboard"
+                              sortOrder="10"/>
+                    <resource id="ExpandingWeb_AgentReadiness::scan" title="Run Readiness Scan" sortOrder="20"/>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="ExpandingWeb_AgentReadiness::config"
+                                      title="AI Agent Readiness Configuration"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

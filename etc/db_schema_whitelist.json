@@ -1,0 +1,31 @@
+{
+    "expw_readiness_scan": {
+        "column": {
+            "scan_id": true,
+            "created_at": true,
+            "passed": true,
+            "applicable": true,
+            "results": true,
+            "error": true
+        },
+        "index": {
+            "EXPW_READINESS_SCAN_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "expw_readiness_daily": {
+        "column": {
+            "entity_id": true,
+            "day": true,
+            "agent": true,
+            "store_id": true,
+            "hits": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "EXPW_READINESS_DAILY_DAY_AGENT_STORE": true
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "name": "expandingwebcom/module-agent-readiness",
+    "description": "AI Agent Readiness for Magento 2 / Adobe Commerce: the eight public agent-readiness checks run in-admin against your own store, plus a counter of AI agent traffic (GPTBot, ClaudeBot, PerplexityBot, ...).",
+    "version": "1.0.0",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": ["magento2", "adobe-commerce", "ai-agents", "agentic-commerce", "llms-txt", "ucp", "mcp", "json-ld", "robots-txt"],
+    "homepage": "https://expandingweb.com/agentic-commerce-suite",
+    "authors": [
+        {
+            "name": "Expanding Web",
+            "homepage": "https://expandingweb.com/"
+        }
+    ],
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.0",
+        "guzzlehttp/psr7": "^2.0",
+        "magento/framework": "^103.0.6",
+        "magento/module-store": "^101.1.6",
+        "magento/module-backend": "^102.0.6",
+        "magento/module-config": "^101.2.6",
+        "magento/module-cron": "^100.4.4",
+        "magento/module-catalog": "^104.0.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "ExpandingWeb\\AgentReadiness\\": ""
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/bin",
+            "/phpstan.neon",
+            "/phpcs.xml",
+            "/phpunit.xml.dist",
+            "/.gitignore",
+            "/.github",
+            "/Test"
+        ]
+    }
+}
