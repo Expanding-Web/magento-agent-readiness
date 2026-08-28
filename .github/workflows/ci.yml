@@ -85,7 +85,8 @@ jobs:
             magento/framework magento/module-store magento/module-backend \
             magento/module-catalog magento/module-config magento/module-cron
           composer require --dev --no-interaction --no-progress phpunit/phpunit:^10.0 phpstan/phpstan:^2.0
-          composer config autoload.psr-4."ExpandingWeb\\AgentReadiness\\" module/
+          # `composer config autoload.*` nie istnieje — wpis PSR-4 idzie przez json.
+          php -r '$j = json_decode(file_get_contents("composer.json"), true); $j["autoload"]["psr-4"]["ExpandingWeb\\AgentReadiness\\"] = "module/"; file_put_contents("composer.json", json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
           composer dump-autoload
 
       - name: phpstan (level 1)
