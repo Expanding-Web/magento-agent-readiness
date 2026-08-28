@@ -1,0 +1,24 @@
+.expw-readiness-action-loading,
+.expw-readiness-action-loading:disabled {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+.expw-readiness-action-loading [data-expw-action-label]::before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.6rem;
+    vertical-align: -0.15em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: expw-readiness-submit-spin 0.75s linear infinite;
+}
+
+@keyframes expw-readiness-submit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

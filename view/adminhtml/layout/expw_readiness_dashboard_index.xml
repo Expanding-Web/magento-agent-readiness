@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="ExpandingWeb_AgentReadiness::css/dashboard.css"/>
+        <css src="ExpandingWeb_AgentReadiness::css/action-submit-lock.css"/>
+        <script src="ExpandingWeb_AgentReadiness::js/action-submit-lock.js"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template"
+                   name="expw_readiness_dashboard"
+                   template="ExpandingWeb_AgentReadiness::dashboard.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object"
+                              >ExpandingWeb\AgentReadiness\ViewModel\Dashboard</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

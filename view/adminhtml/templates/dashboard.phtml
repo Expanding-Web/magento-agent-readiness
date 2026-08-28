@@ -1,0 +1,255 @@
+<?php
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+/** @var \ExpandingWeb\AgentReadiness\ViewModel\Dashboard $viewModel */
+$viewModel = $block->getData('view_model');
+$scan = $viewModel->latestScan();
+
+$renderEmptyState = static function (
+    string $icon,
+    string|\Stringable $title,
+    string|\Stringable $description
+) use ($escaper): void {
+    ?>
+    <div class="expw-readiness-dashboard__empty">
+        <span class="expw-readiness-dashboard__empty-icon" aria-hidden="true">
+            <?= $escaper->escapeHtml($icon) ?>
+        </span>
+        <div>
+            <strong class="expw-readiness-dashboard__empty-title"><?= $escaper->escapeHtml($title) ?></strong>
+            <p><?= $escaper->escapeHtml($description) ?></p>
+        </div>
+    </div>
+    <?php
+};
+?>
+<div class="expw-readiness-dashboard">
+
+    <section class="expw-readiness-dashboard__primary">
+        <h2><?= $escaper->escapeHtml(__('Agent Readiness — %1', $viewModel->storeUrl())) ?></h2>
+
+        <?php if ($scan === null): ?>
+            <?php $renderEmptyState(
+                'SCAN',
+                __('No readiness scan yet'),
+                __('The daily scan runs via cron, or you can run the first scan now to populate readiness results.')
+            ); ?>
+        <?php elseif (!empty($scan['error'])): ?>
+            <div class="message message-warning">
+                <?= $escaper->escapeHtml(
+                    __('Last scan (%1) could not complete: %2', $scan['created_at'], $scan['error'])
+                ) ?>
+            </div>
+        <?php else: ?>
+            <?php $level = $viewModel->scoreLevel(); ?>
+            <?php $pct = (int)($viewModel->scorePercent() ?? 0); ?>
+            <div class="expw-readiness-score expw-readiness-score--<?= $escaper->escapeHtmlAttr($level) ?>">
+                <svg class="expw-readiness-gauge" viewBox="0 0 120 72" role="img"
+                     aria-label="<?= $escaper->escapeHtmlAttr(__(
+                         'Readiness score %1%: %2 of %3 checks pass',
+                         $pct,
+                         (int)$scan['passed'],
+                         (int)$scan['applicable']
+                     )) ?>">
+                    <path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke-linecap="round"
+                          class="expw-readiness-gauge__track" stroke-width="11"/>
+                    <path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke-linecap="round"
+                          class="expw-readiness-gauge__value" stroke-width="11"
+                          stroke-dasharray="<?= /* @noEscape */ round(157.1 * $pct / 100, 1) ?> 157.1"/>
+                    <text x="60" y="52" text-anchor="middle"
+                          class="expw-readiness-gauge__pct"><?= /* @noEscape */ $pct ?>%</text>
+                    <text x="60" y="68" text-anchor="middle" class="expw-readiness-gauge__ratio">
+                        <?= (int)$scan['passed'] ?>/<?= (int)$scan['applicable'] ?>
+                        <?= $escaper->escapeHtml(__('checks')) ?>
+                    </text>
+                </svg>
+                <div class="expw-readiness-score__text">
+                    <strong>
+                        <?php if ($level === 'good'): ?>
+                            <?= $escaper->escapeHtml(__('Everything passes — this store is agent-ready today.')) ?>
+                        <?php elseif ($level === 'warn'): ?>
+                            <?= $escaper->escapeHtml(
+                                __('Nearly there — a few checks still hide this store from agents.')
+                            ) ?>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml(
+                                __('Agents are hitting walls — the failing checks below cost visibility now.')
+                            ) ?>
+                        <?php endif; ?>
+                    </strong>
+                    <p>
+                        <?php if ($level === 'good'): ?>
+                            <?= $escaper->escapeHtml(__(
+                                'Keeping it green is the ongoing job: every theme or extension deploy can'
+                                . ' silently break markup. The daily re-scan flags regressions the moment'
+                                . ' they appear.'
+                            )) ?>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml(__(
+                                'Fix the highest-severity failures first — each one maps to a concrete'
+                                . ' agent behaviour on this store.'
+                            )) ?>
+                        <?php endif; ?>
+                    </p>
+                    <span class="expw-readiness-score__meta">
+                        <?= $escaper->escapeHtml(__('last scanned %1', $scan['created_at'])) ?>
+                    </span>
+                </div>
+            </div>
+            <table class="admin__table-secondary expw-table-wide">
+                <thead>
+                    <tr>
+                        <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Check')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Verdict')) ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php foreach ((array)$scan['results'] as $result): ?>
+                    <?php
+                    $check = $viewModel->checkPresentation((array)$result);
+                    $status = $check['status'];
+                    $statusLabels = [
+                        'pass' => ['pass', '✔', __('Pass')],
+                        'fail' => ['fail', '✘', __('Fail')],
+                        'warning' => ['warning', '⚠', __('Warning')],
+                    ];
+                    [$labelClass, $glyph, $labelText] = $statusLabels[$status] ?? ['na', '—', __('N/A')];
+                    $rowClass = 'expw-readiness-check-row expw-readiness-check-row--' . ($status ?: 'unknown');
+                    $severityClass = 'expw-readiness-check-severity expw-readiness-check-severity--'
+                        . ($status === 'pass' ? 'muted' : $check['severity']);
+                    ?>
+                    <tr class="<?= $escaper->escapeHtmlAttr($rowClass) ?>">
+                        <td class="expw-readiness-check-status">
+                            <span class="expw-readiness-check-status__label
+                                         expw-readiness-check-status__label--<?= /* @noEscape */ $labelClass ?>"
+                            ><?= $escaper->escapeHtml($glyph) ?> <?= $escaper->escapeHtml($labelText) ?></span>
+                        </td>
+                        <td class="expw-readiness-check-cell">
+                            <span class="expw-readiness-check-cell__title-row">
+                                <strong class="expw-readiness-check-cell__name">
+                                    <?= $escaper->escapeHtml($check['name']) ?>
+                                </strong>
+                                <span class="<?= $escaper->escapeHtmlAttr($severityClass) ?>">
+                                    <?= $escaper->escapeHtml(match ($check['severity']) {
+                                        'critical' => __('Critical'),
+                                        'warning' => __('Warning'),
+                                        default => __('Info'),
+                                    }) ?>
+                                </span>
+                            </span>
+                            <span class="expw-readiness-check-cell__id"><?= $escaper->escapeHtml($check['id']) ?></span>
+                        </td>
+                        <td class="expw-readiness-check-verdict">
+                            <strong class="expw-readiness-check-verdict__summary">
+                                <?= $escaper->escapeHtml($check['verdict']) ?>
+                            </strong>
+                            <?php if ($check['detail'] !== ''): ?>
+                                <details class="expw-readiness-check-verdict__details">
+                                    <summary><?= $escaper->escapeHtml(__('Technical details')) ?></summary>
+                                    <span><?= $escaper->escapeHtml($check['detail']) ?></span>
+                                </details>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+
+        <form action="<?= $escaper->escapeUrl($block->getUrl('expw_readiness/scan/run')) ?>"
+              method="post"
+              class="expw-action-form"
+              data-expw-action-lock="true">
+            <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
+            <button type="submit"
+                    class="action-secondary"
+                    data-expw-loading-label="<?= $escaper->escapeHtmlAttr(__('Running…')) ?>">
+                <span data-expw-action-label="true"><?= $escaper->escapeHtml(__('Run scan now')) ?></span>
+            </button>
+        </form>
+        <p class="expw-readiness-dashboard__note expw-prose">
+            <?= $escaper->escapeHtml(__(
+                'The same eight checks as the public scanner on expandingweb.com, run by your own server'
+                . ' against your own base URL. A scan takes up to 60 seconds.'
+            )) ?>
+        </p>
+    </section>
+
+    <section class="expw-readiness-dashboard__card">
+        <h2><?= $escaper->escapeHtml(__('AI Agent Traffic')) ?></h2>
+        <?php if (!$viewModel->isTrackingEnabled()): ?>
+            <?php $renderEmptyState(
+                'OFF',
+                __('Traffic counting is disabled'),
+                __(
+                    'Enable it in Stores → Configuration → ExpandingWeb → AI Agent Readiness to count'
+                    . ' requests from known AI agents.'
+                )
+            ); ?>
+        <?php elseif ($viewModel->seenAgents() === []): ?>
+            <?php $renderEmptyState(
+                '0',
+                __('No agent traffic recorded yet'),
+                __('Counters will populate here after known AI agents visit the storefront.')
+            ); ?>
+        <?php else: ?>
+            <div class="expw-kpi-grid">
+            <?php foreach ($viewModel->trafficCards() as $card): ?>
+                <?php $delta = $card['delta_pct']; ?>
+                <div class="expw-kpi-card">
+                    <span class="expw-kpi-card__label"><?= $escaper->escapeHtml($card['agent']) ?></span>
+                    <span class="expw-kpi-card__row">
+                        <span class="expw-kpi-card__value"><?= (int)$card['total30'] ?></span>
+                        <?php if ($delta !== null): ?>
+                            <span class="expw-kpi-card__delta expw-kpi-card__delta--<?= $delta >= 0 ? 'up' : 'down' ?>">
+                                <?= $delta >= 0 ? '↑' : '↓' ?> <?= /* @noEscape */ abs((int)$delta) ?>%
+                            </span>
+                        <?php else: ?>
+                            <span class="expw-kpi-card__delta expw-kpi-card__delta--new">
+                                <?= $escaper->escapeHtml(__('new')) ?>
+                            </span>
+                        <?php endif; ?>
+                    </span>
+                    <span class="expw-kpi-card__meta">
+                        <?= $escaper->escapeHtml(__(
+                            'last 30 days vs previous 30 · 7d %1 · 90d %2',
+                            (int)$card['total7'],
+                            (int)$card['total90']
+                        )) ?>
+                    </span>
+                    <svg class="expw-kpi-card__spark" viewBox="0 0 100 24" preserveAspectRatio="none"
+                         aria-hidden="true">
+                        <?php foreach ($viewModel->sparkBars($card['spark']) as $bar): ?>
+                            <rect x="<?= /* @noEscape */ $bar['x'] ?>"
+                                  y="<?= /* @noEscape */ $bar['y'] ?>"
+                                  width="<?= /* @noEscape */ $bar['width'] ?>"
+                                  height="<?= /* @noEscape */ $bar['height'] ?>"
+                                  class="expw-spark-bar<?= $bar['value'] > 0 ? '' : ' expw-spark-bar--zero' ?>"/>
+                        <?php endforeach; ?>
+                    </svg>
+                </div>
+            <?php endforeach; ?>
+            </div>
+            <p class="expw-readiness-dashboard__note expw-prose">
+                <?= $escaper->escapeHtml(__(
+                    'An estimate, and a floor: requests are attributed by declared user-agent, so agents'
+                    . ' presenting a browser user-agent are not counted, and pages served entirely from'
+                    . ' Varnish or the full-page cache never reach the counter.'
+                )) ?>
+            </p>
+        <?php endif; ?>
+    </section>
+
+    <p class="expw-readiness-dashboard__fineprint">
+        <?= $escaper->escapeHtml(__(
+            'Merchant feeds, schema repair, agent endpoints and AI share-of-voice analytics are in the'
+            . ' Agentic Commerce Suite —'
+        )) ?>
+        <a href="<?= $escaper->escapeUrl($viewModel->suiteUrl()) ?>" target="_blank" rel="noopener">
+            <?= $escaper->escapeHtml($viewModel->suiteUrl()) ?>
+        </a>
+    </p>
+</div>
