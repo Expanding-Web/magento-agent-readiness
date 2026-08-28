@@ -13,5 +13,5 @@ parameters:
         - vendor (?)
     ignoreErrors:
         -
-            message: '#(Parameter \$\w+ of method|Property) .*\\w*Factory.*#'
+            message: '#(Parameter \$\w+ of method|Property) .*\w*Factory.*#'
             reportUnmatched: false
