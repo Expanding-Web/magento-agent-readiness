@@ -1,0 +1,17 @@
+# Static analysis for the module. Run from the Magento root:
+#   vendor/bin/phpstan analyse -c app/code/ExpandingWeb/AgentReadiness/phpstan.neon
+#
+# Magento generates *Factory classes at `setup:di:compile` time into
+# generated/code, so they exist at runtime but not in source. Point PHPStan at
+# that directory when it has been compiled; the ignores below keep the run
+# clean on a fresh checkout where it has not.
+parameters:
+    level: 1
+    paths:
+        - .
+    excludePaths:
+        - vendor
+    ignoreErrors:
+        -
+            message: '#(Parameter \$\w+ of method|Property) .*(ScanHttpFactory|ScannerFactory|InterfaceFactory).*#'
+            reportUnmatched: false

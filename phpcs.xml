@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<ruleset name="ExpandingWeb_AgentReadiness">
+    <description>Magento coding standard for the shipped module code.</description>
+    <rule ref="Magento2"/>
+    <!-- Maintainer tooling, not shipped: a CLI script legitimately writes to
+         stdout and exits with a status. Excluded from the package too
+         (composer.json "archive"). -->
+    <exclude-pattern>bin/*</exclude-pattern>
+
+    <!-- Model/Scanner/Scanner.php and Model/Scanner/UcpProfile.php are
+         mechanical ports of app/Agentic/{Scanner,UcpProfile}.php in the
+         expandingweb.com repo, produced by bin/port-scanner.php and carrying
+         a DO NOT EDIT BY HAND marker that CI enforces (the provenance job).
+         Their formatting is the upstream file's; annotating or rewrapping it
+         here would be undone by the next port and would hide real drift. The
+         sniffs they cannot satisfy are silenced for those two files only —
+         every other Magento2 rule, and every error-level rule, still applies
+         to them. parse_url()/basename() are what the checks are made of: the
+         scanner resolves and compares URLs. -->
+    <rule ref="Magento2.Annotation">
+        <exclude-pattern>Model/Scanner/Scanner\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Commenting.ClassPropertyPHPDocFormatting">
+        <exclude-pattern>Model/Scanner/Scanner\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Functions.DiscouragedFunction">
+        <exclude-pattern>Model/Scanner/Scanner\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/ScanHttp\.php$</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Functions.StaticFunction">
+        <exclude-pattern>Model/Scanner/Scanner\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Performance.ForeachArrayMerge">
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+    </rule>
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>Model/Scanner/Scanner\.php$</exclude-pattern>
+        <exclude-pattern>Model/Scanner/UcpProfile\.php$</exclude-pattern>
+        <!-- Every over-long line in system.xml is a <comment> body, and a
+             comment body is one translatable phrase: the text between the tags
+             is the i18n key (see i18n/en_US.csv). Rewrapping it across lines
+             would silently orphan the translation while looking like
+             whitespace. -->
+        <exclude-pattern>etc/adminhtml/system\.xml$</exclude-pattern>
+    </rule>
+</ruleset>

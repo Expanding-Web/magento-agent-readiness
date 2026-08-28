@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  # Coding standard needs nothing private: the Magento2 ruleset is a public
+  # package. Runs on every fork's pull request.
+  phpcs:
+    name: phpcs (Magento2 standard)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install magento-coding-standard
+        run: |
+          composer init --no-interaction --name=expandingweb/ci-phpcs --quiet
+          composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer require --dev --no-interaction --quiet magento/magento-coding-standard:^37
+
+      - name: phpcs — 0 errors
+        run: |
+          vendor/bin/phpcs --standard=module/phpcs.xml module \
+            --report=full --runtime-set ignore_warnings_on_exit 1
+
+      # A ratchet, not an aspiration: the number only ever moves down. It sits
+      # at today's count so any new warning fails the build.
+      - name: Warning budget (ratchet)
+        run: |
+          warnings=$(vendor/bin/phpcs --standard=module/phpcs.xml module \
+            --report=csv --runtime-set ignore_warnings_on_exit 1 \
+            | grep -c ',warning,' || true)
+          budget=0
+          echo "phpcs warnings: $warnings (ratchet: $budget)"
+          if [ "$warnings" -gt "$budget" ]; then
+            echo "::error::phpcs warning budget exceeded: $warnings > $budget. Fix them or justify an exclusion in phpcs.xml."
+            exit 1
+          fi
+
+  keys:
+    name: Magento repo keys present?
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.probe.outputs.available }}
+    steps:
+      - id: probe
+        env:
+          MAGENTO_PUBLIC_KEY: ${{ secrets.MAGENTO_PUBLIC_KEY }}
+        run: |
+          if [ -n "$MAGENTO_PUBLIC_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Magento keys missing::phpstan and phpunit are skipped. Add MAGENTO_PUBLIC_KEY and MAGENTO_PRIVATE_KEY (repo.magento.com) to run them against the real framework."
+          fi
+
+  # phpunit and phpstan both need Magento classes on the autoloader: the
+  # HitLogger tests extend Magento\Framework\DB\Select and mock framework
+  # interfaces, and phpstan resolves the framework types. Installing the real
+  # packages is the honest way to run them; stubbing the interfaces would let a
+  # signature change pass here and fail in a merchant's store. Forks without
+  # repo.magento.com keys still get the phpcs job above; run the tests locally
+  # against any Magento checkout (see CONTRIBUTING.md).
+  magento-gates:
+    name: phpstan L1 + phpunit
+    needs: keys
+    if: needs.keys.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: intl, mbstring
+          tools: composer:v2
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: composer-magento-${{ hashFiles('module/composer.json') }}
+
+      - name: Install Magento framework + phpstan + phpunit
+        env:
+          MAGENTO_PUBLIC_KEY: ${{ secrets.MAGENTO_PUBLIC_KEY }}
+          MAGENTO_PRIVATE_KEY: ${{ secrets.MAGENTO_PRIVATE_KEY }}
+        run: |
+          composer init --no-interaction --name=expandingweb/ci-gates --quiet
+          composer config repositories.magento composer https://repo.magento.com/
+          composer config http-basic.repo.magento.com "$MAGENTO_PUBLIC_KEY" "$MAGENTO_PRIVATE_KEY"
+          composer config allow-plugins.magento/* true
+          composer config minimum-stability stable
+          composer require --no-interaction --quiet \
+            magento/framework magento/module-store magento/module-backend \
+            magento/module-catalog magento/module-config magento/module-cron
+          composer require --dev --no-interaction --quiet phpunit/phpunit:^10.0 phpstan/phpstan:^1.10
+          composer config autoload.psr-4."ExpandingWeb\\AgentReadiness\\" module/
+          composer dump-autoload
+
+      - name: phpstan (level 1)
+        run: vendor/bin/phpstan analyse -c module/phpstan.neon --no-progress
+
+      - name: phpunit (Test/Unit)
+        run: vendor/bin/phpunit -c module/phpunit.xml.dist
+
+  # The scanner is a generated port of app/Agentic/Scanner.php in the
+  # expandingweb.com repo (bin/port-scanner.php). Nothing here can read that
+  # private repo; this job only guarantees the hand-edit ban is visible in
+  # every run.
+  provenance:
+    name: generated files stay generated
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scanner carries its DO NOT EDIT marker and a recorded upstream hash
+        run: |
+          grep -q "DO NOT EDIT BY HAND" Model/Scanner/Scanner.php \
+            || { echo "::error file=Model/Scanner/Scanner.php::provenance marker removed — this file is generated by bin/port-scanner.php"; exit 1; }
+          grep -Eq '^[0-9a-f]{16}$' Model/Scanner/.upstream-hash \
+            || { echo "::error file=Model/Scanner/.upstream-hash::missing or malformed upstream hash — run bin/port-scanner.php"; exit 1; }
