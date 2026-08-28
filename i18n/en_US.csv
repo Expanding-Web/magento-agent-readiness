@@ -54,7 +54,6 @@ No agent traffic recorded yet,No agent traffic recorded yet
 No readiness scan yet,No readiness scan yet
 Not applicable,Not applicable
 Not assessed yet,Not assessed yet
-"Off by default. When on, a daily cron fetches the current list of AI agent user-agent tokens from expandingweb.com with a plain GET (no store data is sent). When off, detection uses the list compiled into the module.","Off by default. When on, a daily cron fetches the current list of AI agent user-agent tokens from expandingweb.com with a plain GET (no store data is sent). When off, detection uses the list compiled into the module."
 Pass,Pass
 Product data is incomplete,Product data is incomplete
 Product data is readable,Product data is readable
@@ -70,7 +69,6 @@ Profile not assessed,Profile not assessed
 Readiness Dashboard,Readiness Dashboard
 Readiness Scanner,Readiness Scanner
 Readiness score %1%: %2 of %3 checks pass,Readiness score %1%: %2 of %3 checks pass
-Refresh Agent List Daily,Refresh Agent List Daily
 Retention (days),Retention (days)
 Review recommended,Review recommended
 robots.txt policy for AI shopping crawlers,robots.txt policy for AI shopping crawlers

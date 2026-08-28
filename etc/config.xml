@@ -6,7 +6,6 @@
             <general>
                 <tracking_enabled>1</tracking_enabled>
                 <retention_days>400</retention_days>
-                <agent_list_refresh>0</agent_list_refresh>
             </general>
             <scanner>
                 <cron_enabled>1</cron_enabled>

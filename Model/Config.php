@@ -58,19 +58,6 @@ class Config
     }
 
     /**
-     * Whether the daily cron may fetch the current agent user-agent list.
-     *
-     * Off by default: with it off the module makes no request to anything but
-     * the store's own URLs. See AgentListProvider for what the fetch is.
-     *
-     * @return bool
-     */
-    public function isAgentListRefreshEnabled(): bool
-    {
-        return $this->scopeConfig->isSetFlag('expw_readiness/general/agent_list_refresh');
-    }
-
-    /**
      * Is the daily cron scan enabled.
      *
      * @return bool

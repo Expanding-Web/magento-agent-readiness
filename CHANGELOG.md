@@ -26,6 +26,7 @@ into a standalone MIT-licensed module.
 - **Dashboard** under Marketing → AI Agent Readiness: score gauge, per-check
   verdicts with folded technical details, traffic cards.
 - **Configuration** under Stores → Configuration → ExpandingWeb → AI Agent
-  Readiness: counting on/off, retention, opt-in daily agent-list refresh,
-  cron scan on/off, TLS verification.
+  Readiness: counting on/off, retention, cron scan on/off, TLS verification.
+- **No outbound calls** beyond the self-scan of the store's own URLs: the
+  agent token list is compiled in and updated with a module release.
 - **Uninstall** drops both tables and every `expw_readiness/*` config value.

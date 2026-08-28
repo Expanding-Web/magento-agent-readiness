@@ -20,8 +20,8 @@ class AgentDetector
      * before GPTBot is unnecessary, but ChatGPT-User must come before none —
      * matching is substring, case-insensitive, first hit wins).
      *
-     * This compiled-in list is the default; with the opt-in daily refresh the
-     * AgentListProvider serves a fetched, current list instead.
+     * The list is compiled in and updated with a module release — there is no
+     * runtime fetch of any kind.
      */
     public const AGENTS = [
         'OAI-SearchBot' => 'OAI-SearchBot',
@@ -43,15 +43,6 @@ class AgentDetector
     ];
 
     /**
-     * Optional so the pure-PHP unit tests can construct the detector bare.
-     *
-     * @param ?AgentListProvider $provider
-     */
-    public function __construct(private readonly ?AgentListProvider $provider = null)
-    {
-    }
-
-    /**
      * Detect.
      *
      * @param ?string $userAgent
@@ -62,7 +53,7 @@ class AgentDetector
         if ($userAgent === null || $userAgent === '') {
             return null;
         }
-        foreach ($this->provider?->tokens() ?? self::AGENTS as $token => $name) {
+        foreach (self::AGENTS as $token => $name) {
             if (stripos($userAgent, $token) !== false) {
                 return $name;
             }

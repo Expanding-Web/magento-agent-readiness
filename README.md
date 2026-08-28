@@ -43,7 +43,7 @@ The module can be installed alongside the Agentic Commerce Suite — tables, con
 ## In the admin
 
 - **Marketing → AI Agent Readiness → Readiness Dashboard**: the latest scan as a score gauge and one row per check (short verdict, severity, and the scanner's full technical verdict folded under *Technical details*), a *Run scan now* button, and the agent-traffic cards.
-- **Stores → Configuration → ExpandingWeb → AI Agent Readiness**: counting on/off, retention, opt-in daily agent-list refresh, daily cron scan on/off, TLS verification.
+- **Stores → Configuration → ExpandingWeb → AI Agent Readiness**: counting on/off, retention, daily cron scan on/off, TLS verification.
 
 The scan runs on your own server against the default store view's base URL, from the outside in — the same fetches an agent would make: `/`, `/robots.txt`, `/.well-known/ucp`, `/llms.txt`, `/sitemap.xml`, up to three product pages, the homepage again as GPTBot and as ClaudeBot, and an MCP handshake if a profile advertises an endpoint. Budget: 60 seconds wall clock, 5 seconds per request, 2 MB per response. Cron `expw_readiness_scan` runs it daily at 03:15 server time; the last 400 scans are kept.
 
@@ -51,7 +51,7 @@ The scan runs on your own server against the default store view's base URL, from
 
 ## How the agent-traffic counter works — and what it cannot see
 
-An observer on `controller_action_predispatch` matches the request's `User-Agent` against a list of known AI agent tokens (`Model/Tracking/AgentDetector`: OAI-SearchBot, ChatGPT-User, GPTBot, Claude-User, Claude-SearchBot, ClaudeBot, Perplexity-User, PerplexityBot, Google-Extended, Applebot-Extended, Amazonbot, Meta-ExternalAgent, Bytespider, CCBot, Bingbot) and, on a match, upserts one row per `(day, agent, store view)` in `expw_readiness_daily`. Nothing happens for the other 99.x% of requests beyond one substring scan. "Day" is the store's configured timezone. Rows older than the retention setting (default 400 days) are pruned nightly.
+An observer on `controller_action_predispatch` matches the request's `User-Agent` against a list of known AI agent tokens (`Model/Tracking/AgentDetector`: OAI-SearchBot, ChatGPT-User, GPTBot, Claude-User, Claude-SearchBot, ClaudeBot, Perplexity-User, PerplexityBot, Google-Extended, Applebot-Extended, Amazonbot, Meta-ExternalAgent, Bytespider, CCBot, Bingbot) and, on a match, upserts one row per `(day, agent, store view)` in `expw_readiness_daily`. Nothing happens for the other 99.x% of requests beyond one substring scan. "Day" is the store's configured timezone. Rows older than the retention setting (default 400 days) are pruned nightly. The token list is compiled into the module and updated with a module release — a new agent means a new version, never a runtime download.
 
 The dashboard shows 7/30/90-day totals per agent, the change against the previous 30 days, and a 14-day sparkline.
 
@@ -64,15 +64,13 @@ For a complete picture, count at the edge (CDN or web-server logs). This module 
 
 ## Privacy
 
-With default settings the module makes **no request to anything but your own store**:
+The module makes **no request to anything but your own store**:
 
 - The self-scan fetches your own storefront URLs (listed above), with the User-Agent `ExpandingWebAgentReadiness/1.0.0 (+https://expandingweb.com/; readiness self-scan)`. The one exception is MCP-01: if your UCP profile advertises an MCP endpoint on another host, the handshake goes there — because that is what the profile tells agents to do.
 - The agent-traffic counter reads the request's `User-Agent` header and writes an integer to your own database. No IP addresses, no URLs, no headers are stored.
 - Scan results and counters live in your database and are shown only in your admin. The dashboard's link to the Agentic Commerce Suite is a static URL with no parameters — it carries nothing about your store.
 
-One optional outbound call exists and is **off by default**: *Refresh Agent List Daily* makes the `expw_readiness_ua_refresh` cron fetch the current list of agent user-agent tokens from `https://expandingweb.com/api/module/agent-ua-list` with a plain GET (no body, no query string, no store data). Left off, detection uses the list compiled into the module and the cron does nothing.
-
-No telemetry, no licence check, no phone-home.
+No telemetry, no licence check, no agent-list download, no phone-home.
 
 ## Keeping the checks in lock-step with the public scanner
 

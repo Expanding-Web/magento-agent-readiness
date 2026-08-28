@@ -24,7 +24,10 @@ misbehaves (a robots.txt, a JSON-LD block, a response header). The maintainers
 fix it upstream, re-run the port and commit the result together with the new
 `Model/Scanner/.upstream-hash`. Everything outside those two files — the HTTP
 client, the runner, the counter, the dashboard, the tests — is ordinary code
-and takes pull requests directly.
+and takes pull requests directly. That includes the agent user-agent token
+list in `Model/Tracking/AgentDetector.php`: it is compiled in and updated with
+a module release, so a pull request adding a newly published agent token (with
+a link to the vendor's documentation of it) is the way new agents get counted.
 
 ## Running the checks locally
 
@@ -42,10 +45,9 @@ MAGENTO_ROOT=/path/to/magento /path/to/magento/vendor/bin/phpunit -c phpunit.xml
 /path/to/magento/vendor/bin/phpcs --standard=phpcs.xml .
 ```
 
-CI runs phpcs on every pull request. phpstan and phpunit need Magento packages
-from repo.magento.com, so they run only where the repository secrets
-`MAGENTO_PUBLIC_KEY`/`MAGENTO_PRIVATE_KEY` exist — run them locally before
-opening a pull request from a fork.
+CI runs all three on every push and pull request, forks included: the Magento
+packages come from the public Mage-OS mirror (<https://mirror.mage-os.org/>), so
+no repo.magento.com keys are involved.
 
 ## Style
 
