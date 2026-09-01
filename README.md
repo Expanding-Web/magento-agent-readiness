@@ -82,6 +82,10 @@ The reason is the promise on the tin: the public scan, the benchmark and the in-
 
 Merchant-feed syndication (OpenAI, Perplexity, Google Merchant Center), Product/Offer/ProductGroup JSON-LD repair, the agent endpoints (`/llms.txt`, `/.well-known/ucp`, MCP server, agent product feed, checkout sessions), agent funnel and revenue-exposure analytics, AI visibility and share-of-voice probes and competitor analysis are the paid tier: the [Agentic Commerce Suite](https://expandingweb.com/agentic-commerce-suite). This module diagnoses; the Suite repairs.
 
+## For agents and MCP clients
+
+Expanding Web's own MCP servers are listed in the [official MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=expandingweb): `com.expandingweb/agentic-commerce-readiness` (scan a store, read the offer, open a checkout session) and `com.expandingweb/nord-trail-store` (a reference agent-ready storefront to look at). Both speak JSON-RPC 2.0 over POST — the same shape this module's checks expect to find on a merchant's store.
+
 ## Development
 
 ```bash

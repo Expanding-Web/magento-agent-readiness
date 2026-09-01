@@ -30,3 +30,4 @@ into a standalone MIT-licensed module.
 - **No outbound calls** beyond the self-scan of the store's own URLs: the
   agent token list is compiled in and updated with a module release.
 - **Uninstall** drops both tables and every `expw_readiness/*` config value.
+
