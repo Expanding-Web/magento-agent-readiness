@@ -14,14 +14,17 @@ use Magento\Store\Model\StoreManagerInterface;
 class Config
 {
     /** The one version string: composer.json and the scanner User-Agent both quote it. */
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 
     /**
-     * Where the paid companion of this module lives. A static link — no UTM
-     * parameters, no campaign identifiers, no store host, no scan results —
-     * so the admin panel carries nothing about the merchant anywhere.
+     * Where the paid companion of this module lives: its Adobe Commerce
+     * Marketplace listing. Marketplace rules forbid directing users to buy
+     * anywhere but the Marketplace, so the link points there and nowhere else.
+     * A static link — no UTM parameters, no campaign identifiers, no store
+     * host, no scan results — so the admin panel carries nothing about the
+     * merchant anywhere.
      */
-    public const SUITE_URL = 'https://expandingweb.com/agentic-commerce-suite';
+    public const SUITE_URL = 'https://commercemarketplace.adobe.com/expandingwebcom-module-agentic-suite.html';
 
     /**
      * Constructor.

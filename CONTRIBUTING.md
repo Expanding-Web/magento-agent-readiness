@@ -4,7 +4,7 @@ Issues and pull requests are welcome. A few rules keep the module honest.
 
 ## What this module is
 
-The free, open tier of the [Agentic Commerce Suite](https://expandingweb.com/agentic-commerce-suite):
+The free, open tier of the [Agentic Commerce Suite](https://commercemarketplace.adobe.com/expandingwebcom-module-agentic-suite.html):
 the eight public readiness checks and the agent-traffic counter. Features of
 the paid tier (merchant feeds, schema repair, agent endpoints, share-of-voice
 analytics) are out of scope here and pull requests adding them will be closed —

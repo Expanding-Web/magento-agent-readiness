@@ -1,7 +1,7 @@
 {
     "name": "expandingwebcom/module-agent-readiness",
     "description": "AI Agent Readiness for Magento 2 / Adobe Commerce: the eight public agent-readiness checks run in-admin against your own store, plus a counter of AI agent traffic (GPTBot, ClaudeBot, PerplexityBot, ...).",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "magento2-module",
     "license": "MIT",
     "keywords": [
@@ -15,7 +15,7 @@
         "json-ld",
         "robots-txt"
     ],
-    "homepage": "https://expandingweb.com/agentic-commerce-suite",
+    "homepage": "https://github.com/Expanding-Web/magento-agent-readiness",
     "authors": [
         {
             "name": "Expanding Web",

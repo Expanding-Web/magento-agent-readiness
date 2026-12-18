@@ -4,6 +4,19 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] — 2026-12-18
+
+Adobe Commerce Marketplace release. No change to the checks or the counter.
+
+### Changed
+
+- The dashboard's one link to the paid Agentic Commerce Suite, and the links in
+  the README, now point at the Suite's Adobe Commerce Marketplace listing
+  instead of expandingweb.com (Marketplace rule: no purchases directed off the
+  Marketplace). A unit test keeps the link on the Marketplace host.
+- `composer.json` `homepage` points at the GitHub repository.
+- Scanner User-Agent reports `ExpandingWebAgentReadiness/1.0.1`.
+
 ## [1.0.0] — 2026-08-28
 
 First open release. The free tier of the Agentic Commerce Suite, extracted

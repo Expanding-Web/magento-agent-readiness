@@ -20,9 +20,21 @@ use Psr\Log\LoggerInterface;
  * Runs on controller_action_predispatch, i.e. only for requests that reach
  * PHP: a page served from Varnish or the built-in full-page cache never
  * arrives here, so the counts are a floor of agent traffic, not a total.
+ *
+ * The event fires once per dispatched action, and a request routed through a
+ * URL rewrite (every SEO product, category and CMS URL) dispatches twice: the
+ * rewrite router forwards to the real action. The observer is shared, so a
+ * flag holds the count to one per HTTP request.
  */
 class TrackAgentRequest implements ObserverInterface
 {
+    /**
+     * Whether this HTTP request has already been looked at.
+     *
+     * @var bool
+     */
+    private bool $seen = false;
+
     /**
      * Constructor.
      *
@@ -48,6 +60,10 @@ class TrackAgentRequest implements ObserverInterface
      */
     public function execute(Observer $observer): void
     {
+        if ($this->seen) {
+            return;
+        }
+        $this->seen = true;
         try {
             if (!$this->config->isTrackingEnabled()) {
                 return;
@@ -59,5 +75,15 @@ class TrackAgentRequest implements ObserverInterface
         } catch (\Throwable $e) {
             $this->log->warning('AgentReadiness tracking failed: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Forget the per-request flag (application servers that reuse objects across requests call this).
+     *
+     * @return void
+     */
+    public function _resetState(): void
+    {
+        $this->seen = false;
     }
 }

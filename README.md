@@ -2,7 +2,7 @@
 
 **ExpandingWeb_AgentReadiness** runs the eight public agent-readiness checks against your own Magento 2 / Adobe Commerce store from inside the admin, and counts the AI agent traffic (GPTBot, ClaudeBot, PerplexityBot, …) your storefront already gets.
 
-It is the free, open-source tier of the [Agentic Commerce Suite](https://expandingweb.com/agentic-commerce-suite) by [Expanding Web](https://expandingweb.com/). MIT licence. Nothing leaves your store by default (see [Privacy](#privacy)).
+It is the free, open-source tier of the [Agentic Commerce Suite](https://commercemarketplace.adobe.com/expandingwebcom-module-agentic-suite.html) by [Expanding Web](https://expandingweb.com/). MIT licence. Nothing leaves your store by default (see [Privacy](#privacy)).
 
 ## The eight checks
 
@@ -66,9 +66,9 @@ For a complete picture, count at the edge (CDN or web-server logs). This module 
 
 The module makes **no request to anything but your own store**:
 
-- The self-scan fetches your own storefront URLs (listed above), with the User-Agent `ExpandingWebAgentReadiness/1.0.0 (+https://expandingweb.com/; readiness self-scan)`. The one exception is MCP-01: if your UCP profile advertises an MCP endpoint on another host, the handshake goes there — because that is what the profile tells agents to do.
+- The self-scan fetches your own storefront URLs (listed above), with the User-Agent `ExpandingWebAgentReadiness/<module version> (+https://expandingweb.com/; readiness self-scan)`. The one exception is MCP-01: if your UCP profile advertises an MCP endpoint on another host, the handshake goes there — because that is what the profile tells agents to do.
 - The agent-traffic counter reads the request's `User-Agent` header and writes an integer to your own database. No IP addresses, no URLs, no headers are stored.
-- Scan results and counters live in your database and are shown only in your admin. The dashboard's link to the Agentic Commerce Suite is a static URL with no parameters — it carries nothing about your store.
+- Scan results and counters live in your database and are shown only in your admin. The dashboard's link to the Agentic Commerce Suite's Marketplace listing is a static URL with no parameters — it carries nothing about your store.
 
 No telemetry, no licence check, no agent-list download, no phone-home.
 
@@ -80,7 +80,7 @@ The reason is the promise on the tin: the public scan, the benchmark and the in-
 
 ## What is not in this module
 
-Merchant-feed syndication (OpenAI, Perplexity, Google Merchant Center), Product/Offer/ProductGroup JSON-LD repair, the agent endpoints (`/llms.txt`, `/.well-known/ucp`, MCP server, agent product feed, checkout sessions), agent funnel and revenue-exposure analytics, AI visibility and share-of-voice probes and competitor analysis are the paid tier: the [Agentic Commerce Suite](https://expandingweb.com/agentic-commerce-suite). This module diagnoses; the Suite repairs.
+Merchant-feed syndication (OpenAI, Perplexity, Google Merchant Center), Product/Offer/ProductGroup JSON-LD repair, the agent endpoints (`/llms.txt`, `/.well-known/ucp`, MCP server, agent product feed, checkout sessions), agent funnel and revenue-exposure analytics, AI visibility and share-of-voice probes and competitor analysis are the paid tier: the [Agentic Commerce Suite](https://commercemarketplace.adobe.com/expandingwebcom-module-agentic-suite.html) on the Adobe Commerce Marketplace. This module diagnoses; the Suite repairs.
 
 ## For agents and MCP clients
 
